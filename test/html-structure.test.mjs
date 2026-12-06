@@ -91,9 +91,14 @@ describe('Document & HTML Structure Integrity', () => {
             { id: 'research', sectionId: 'section-research', buttonId: 'tab-research', itemClass: 'research-card' }
         ];
 
-        it('tab buttons are ordered: Projects, Writing, Patents, Research', () => {
+        it('tab buttons are ordered: Projects, Writing & Talks, Patents, Research', () => {
             const buttonOrderRegex = /id=["']tab-projects["'][\s\S]*?id=["']tab-writing["'][\s\S]*?id=["']tab-patents["'][\s\S]*?id=["']tab-research["']/;
-            assert.ok(buttonOrderRegex.test(html), 'Expected tab buttons in order: Projects, Writing, Patents, Research');
+            assert.ok(buttonOrderRegex.test(html), 'Expected tab buttons in order: Projects, Writing & Talks, Patents, Research');
+            assert.match(
+                html,
+                /id=["']tab-writing["'][\s\S]*?<span>\s*Writing\s*(?:&amp;|&)\s*Talks\s*<\/span>/i,
+                'Expected #tab-writing button label to say "Writing & Talks"'
+            );
         });
 
         it('tab sections are ordered: Projects, Writing, Patents, Research', () => {

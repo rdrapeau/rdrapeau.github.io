@@ -9,7 +9,7 @@ This is a static GitHub Pages site hosting personal project showcases, mapped to
 - Static HTML with inline CSS and vanilla JavaScript
 - Automatic dark mode via `prefers-color-scheme: dark` and native root `color-scheme: light dark` with dual adaptive `<meta name="theme-color">` for OS chrome tinting.
 - Scroll-triggered fade-in animations with `prefers-reduced-motion` accessibility support
-- **Segmented Site Navigation Tabs**: Deep-linkable tabs (`#projects`, `#writing`, `#patents`, `#research`) with sliding active pill state, keyboard shortcuts (`1` for Projects, `2` for Writing, `3` for Patents, `4` for Research), and hash history synchronization.
+- **Segmented Site Navigation Tabs**: Deep-linkable tabs (`#projects`, `#writing`, `#patents`, `#research`) with sliding active pill state, keyboard shortcuts (`1` for Projects, `2` for Writing & Talks, `3` for Patents, `4` for Research), and hash history synchronization.
 - **Native View Transitions API**: Progressive enhancement tab switching using `document.startViewTransition()` with `.tab-content.active-panel` animations and strict `prefers-reduced-motion` compliance.
 - **Searchable Hidden Tabs (`hidden="until-found"`)**: Inactive tab sections use native `hidden="until-found"` instead of `display: none;`, making all text across Writing, Patents, and Research searchable via browser Find-in-Page (Ctrl/Cmd+F). Panels listen for the `beforematch` event to automatically switch tabs when matches are found.
 - **Speculation Rules API**: Uses `<script type="speculationrules">` to moderately prefetch internal subprojects upon user hover/intent, enabling near-instant subproject navigation.

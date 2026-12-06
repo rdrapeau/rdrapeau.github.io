@@ -5,15 +5,24 @@ test.describe('Responsive Layout & Accessibility', () => {
         await page.setViewportSize({ width: 375, height: 667 });
         await page.goto('/');
 
-        // Verify tabs are visible
+        // Verify tabs are visible and Writing & Talks renders cleanly without overflow
         const tabsContainer = page.locator('.site-tabs');
         await expect(tabsContainer).toBeVisible();
+        await expect(page.locator('#tab-writing')).toContainText('Writing & Talks');
 
-        // Verify zero horizontal page overflow
+        // Verify zero horizontal page overflow at 375px
         const hasHorizontalOverflow = await page.evaluate(() => {
             return document.documentElement.scrollWidth > document.documentElement.clientWidth;
         });
         expect(hasHorizontalOverflow).toBe(false);
+
+        // Verify zero horizontal overflow on narrow 320px viewport as well
+        await page.setViewportSize({ width: 320, height: 568 });
+        const hasNarrowOverflow = await page.evaluate(() => {
+            return document.documentElement.scrollWidth > document.documentElement.clientWidth;
+        });
+        expect(hasNarrowOverflow).toBe(false);
+        await page.setViewportSize({ width: 375, height: 667 });
 
         // Verify tab switching works on mobile viewport
         await page.click('#tab-research');

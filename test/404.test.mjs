@@ -73,6 +73,7 @@ describe('Custom 404 Page Integrity (404.html)', () => {
         assert.ok(html.includes('alt="Ryan Drapeau"'), 'Headshot img missing alt attribute');
         assert.ok(html.includes('class="btn-home"'), 'Missing primary return button');
         assert.ok(html.includes('aria-label="Quick links"'), 'Missing aria-label on quick links nav');
+        assert.match(html, /<a\s+href=["']\/#writing["']>\s*Writing\s*(?:&amp;|&)\s*Talks\s*<\/a>/i, 'Expected 404 quick link to say Writing & Talks');
     });
 
     it('headshot utilizes responsive picture element with modern WebP source and fallback JPEG', () => {

@@ -89,7 +89,7 @@ This document contains the unabridged text, descriptions, technical abstracts, a
 
 ---
 
-## 3. Technical Writing & Architecture Articles
+## 3. Writing & Talks
 
 ### Scaling Radar: Fighting fraud with agent-assisted machine learning
 - **URL**: https://stripe.dev/blog/scaling-radar-fighting-fraud-with-agent-assisted-machine-learning
