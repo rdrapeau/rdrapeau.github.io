@@ -184,6 +184,7 @@ test.describe('Navigation & Tab Switching', () => {
         await expect(aocCard).toHaveAttribute('target', '_blank');
         await expect(aocCard).toHaveAttribute('rel', 'noopener noreferrer');
         await expect(aocCard.locator('.project-name')).toContainText('Advent of Code');
+        await expect(aocCard.locator('.project-description')).toContainText('AI is minimally used');
         await expect(aocCard.locator('.spotlight-badge')).toBeVisible();
         await expect(aocCard.locator('.external-arrow')).toHaveText('↗');
     });

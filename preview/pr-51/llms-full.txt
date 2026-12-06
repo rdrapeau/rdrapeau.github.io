@@ -29,7 +29,7 @@ This document contains the unabridged text, descriptions, technical abstracts, a
 - **URL**: https://github.com/rdrapeau/aoc
 - **Repository**: Built with Python (`2024`, `2025`, and `2026` daily solution suites).
 - **Status**: Live.
-- **Description**: Multi-year Python solutions for Advent of Code (2024–2026), solving daily algorithmic and mathematical programming challenges.
+- **Description**: Multi-year Python solutions for Advent of Code (2024–2026), solving daily algorithmic and mathematical programming challenges. AI is minimally used.
 - **Technical Capabilities**: Implements breadth-first and Dijkstra shortest-path graph search, Z3 SMT constraint solving, dynamic programming with memoization, flood-fill and Shapley geometry, and rotated-coordinate Manhattan trilateration.
 
 ### Financial Simulator (FiSim)
