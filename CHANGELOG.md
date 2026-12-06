@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-06] - Rename Navigation Tab to "Writing & Talks"
+
+### Changed
+- **Navigation Tab & 404 Quick Link Label (`Writing` → `Writing & Talks`)**:
+  - Updated `#tab-writing` in `index.html` and the `/#writing` quick link in `404.html` to **Writing & Talks** to accurately reflect the mix of engineering articles, conference video talks, and podcast interviews.
+  - Tuned responsive 2×2 mobile tab pill padding and typography (`max-width: 639px` and `max-width: 380px`) so `Writing & Talks` renders cleanly on a single line without horizontal overflow.
+  - Added structural and Playwright E2E assertions verifying the updated tab label and single-line mobile layout.
+
 ## [2026-12-06] - Add Advent of Code Project Highlight & Animated ASCII Calendar Visualizer
 
 ### Added

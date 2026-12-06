@@ -49,6 +49,7 @@ test.describe('Custom 404 Page (404.html)', () => {
 
         const writingLink = page.locator('.quick-nav a[href="/#writing"]');
         await expect(writingLink).toBeVisible();
+        await expect(writingLink).toHaveText('Writing & Talks');
 
         const patentsLink = page.locator('.quick-nav a[href="/#patents"]');
         await expect(patentsLink).toBeVisible();
