@@ -224,6 +224,7 @@ describe('Document & HTML Structure Integrity', () => {
             assert.ok(projectsSection.includes('data-preview="aoc"'), 'Must define data-preview="aoc"');
             assert.ok(projectsSection.includes('id="canvas-aoc"'), 'Must include #canvas-aoc');
             assert.ok(projectsSection.includes('id="metrics-aoc"'), 'Must include #metrics-aoc');
+            assert.match(projectsSection, /AI is minimally used/i, 'Advent of Code description must note that AI is minimally used');
             assert.match(html, /['"]https:\/\/github\.com\/rdrapeau\/aoc['"]\s*:\s*new Date\(/, 'Must register aoc URL in staticTimestamps');
             assert.match(html, /function\s+initAdventOfCode\s*\(\)/, 'Must define initAdventOfCode() visualizer');
             assert.match(html, /initAdventOfCode\(\)/, 'Must invoke initAdventOfCode() in vizList');

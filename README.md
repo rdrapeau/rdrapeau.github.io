@@ -19,7 +19,7 @@ Personal website and showcase for side projects, hosted on GitHub Pages with cus
 
 ## Linked GitHub Projects
 
-- **[Advent of Code](https://github.com/rdrapeau/aoc)** - Multi-year Python solutions for Advent of Code (2024–2026) featuring graph search, Z3 SMT solving, dynamic programming, and computational geometry.
+- **[Advent of Code](https://github.com/rdrapeau/aoc)** - Multi-year Python solutions for Advent of Code (2024–2026) featuring graph search, Z3 SMT solving, dynamic programming, and computational geometry (AI is minimally used).
 - **[Water Radio (RF Telemetry)](https://github.com/rdrapeau/water_radio)** - RTL-SDR reverse engineering and telemetry capture suite for 902–928 MHz ISM municipal utility meter broadcasts.
 - **[1Password OPVault Extension](https://github.com/rdrapeau/1password_extension)** - Manifest V3 Firefox extension connecting to the local 1Password helper app via Native Messaging.
 
