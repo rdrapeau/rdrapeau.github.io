@@ -14,6 +14,7 @@ This file provides a structured, machine-readable overview of Ryan Drapeau's per
 - GitHub: https://github.com/rdrapeau
 
 ## Projects
+- [Advent of Code](https://github.com/rdrapeau/aoc): Multi-year Python solutions for Advent of Code (2024–2026) — tackling daily algorithmic puzzles with BFS/Dijkstra graph search, Z3 SMT constraint solving, dynamic programming, and Manhattan trilateration.
 - [Financial Simulator (FiSim)](https://drapeau.dev/fi_sim/): A privacy-first, client-side personal finance projection planner featuring localized U.S., UK, and Canadian tax engines, RMDs, and Monte Carlo historical sequence-of-returns stress testing. Built with Vue 3 and Vite.
 - [Org Planning Simulator](https://drapeau.dev/org_planning/): An interactive Monte Carlo simulation tool for engineering leaders to forecast organizational headcount growth, attrition, promotions, and hiring trajectories. Built with React and Vite.
 - [Connections](https://drapeau.dev/connections/): A custom wedding-themed word association puzzle game featuring 4x4 group matching mechanics. Built with Next.js static export.

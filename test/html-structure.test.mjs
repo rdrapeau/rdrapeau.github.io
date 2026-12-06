@@ -151,8 +151,8 @@ describe('Document & HTML Structure Integrity', () => {
     describe('Projects Filter Synchronization', () => {
         const projects = getElementsByClass(getSectionHtml(html, 'section-projects'), 'project');
 
-        it('total project count is 8', () => {
-            assert.equal(projects.length, 8, 'Expected exactly 8 projects');
+        it('total project count is 9', () => {
+            assert.equal(projects.length, 9, 'Expected exactly 9 projects');
         });
 
         it('count-all badge matches total projects count', () => {
@@ -211,6 +211,22 @@ describe('Document & HTML Structure Integrity', () => {
                 previews.length,
                 'Every .project-preview must contain a .preview-canvas element'
             );
+        });
+
+        it('includes the Advent of Code live project card with link, canvas visualizer, and static timestamp', () => {
+            const expectedUrl = 'https://github.com/rdrapeau/aoc';
+            assert.ok(projectsSection.includes(`href="${expectedUrl}"`), 'Must link to https://github.com/rdrapeau/aoc');
+            assert.match(
+                projectsSection,
+                /<a\s+[^>]*?href=["']https:\/\/github\.com\/rdrapeau\/aoc["'][^>]*?data-status=["']live["'][^>]*?target=["']_blank["'][^>]*?rel=["']noopener noreferrer["']/i,
+                'Advent of Code card must be live and open safely in a new tab'
+            );
+            assert.ok(projectsSection.includes('data-preview="aoc"'), 'Must define data-preview="aoc"');
+            assert.ok(projectsSection.includes('id="canvas-aoc"'), 'Must include #canvas-aoc');
+            assert.ok(projectsSection.includes('id="metrics-aoc"'), 'Must include #metrics-aoc');
+            assert.match(html, /['"]https:\/\/github\.com\/rdrapeau\/aoc['"]\s*:\s*new Date\(/, 'Must register aoc URL in staticTimestamps');
+            assert.match(html, /function\s+initAdventOfCode\s*\(\)/, 'Must define initAdventOfCode() visualizer');
+            assert.match(html, /initAdventOfCode\(\)/, 'Must invoke initAdventOfCode() in vizList');
         });
     });
 
@@ -604,6 +620,7 @@ describe('Document & HTML Structure Integrity', () => {
             const llmsContent = fs.readFileSync(llmsPath, 'utf8');
             assert.match(llmsContent, /^#\s+Ryan Drapeau/m, 'llms.txt must start with title heading');
             assert.match(llmsContent, /## Projects/i, 'llms.txt must include Projects section');
+            assert.match(llmsContent, /https:\/\/github\.com\/rdrapeau\/aoc/, 'llms.txt must include Advent of Code repo link');
             assert.match(llmsContent, /## Writing/i, 'llms.txt must include Writing section');
             assert.match(llmsContent, /## Patents/i, 'llms.txt must include Patents section');
             assert.match(llmsContent, /## Academic Research/i, 'llms.txt must include Research section');

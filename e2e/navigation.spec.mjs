@@ -178,6 +178,16 @@ test.describe('Navigation & Tab Switching', () => {
         await expect(scalingRadarCard.locator('.project-description')).toContainText('11B transactions');
     });
 
+    test('renders Advent of Code project card with external GitHub link and security attributes', async ({ page }) => {
+        const aocCard = page.locator('#section-projects .project[href="https://github.com/rdrapeau/aoc"]');
+        await expect(aocCard).toBeVisible();
+        await expect(aocCard).toHaveAttribute('target', '_blank');
+        await expect(aocCard).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(aocCard.locator('.project-name')).toContainText('Advent of Code');
+        await expect(aocCard.locator('.spotlight-badge')).toBeVisible();
+        await expect(aocCard.locator('.external-arrow')).toHaveText('↗');
+    });
+
     test('includes Speculation Rules API script, manifest, and modern head attributes', async ({ page }) => {
         // Speculation Rules
         const specRulesScript = page.locator('script[type="speculationrules"]');

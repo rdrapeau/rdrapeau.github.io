@@ -18,7 +18,7 @@ This is a static GitHub Pages site hosting personal project showcases, mapped to
 - **Core Web Vitals & LCP Optimization**: Hero avatar (`img.headshot`) tagged with `fetchpriority="high"` for prioritized network discovery and paint.
 - **Schema.org JSON-LD Structured Data**: Embedded semantic microdata graphs (`Person`, `ProfilePage`, `ScholarlyArticle`, `Patent`) for rich search indexing and entity association.
 - **Interactive "Show, Don't Tell" Micro-Visualizers**: Zero-dependency HTML5 Canvas simulation preview widgets embedded on project cards (Monte Carlo fan charts, exposure fusion scrubbers, stroke telemetry, and color quantization) with real-time pointer scrubbing and high-DPI retina scaling.
-- **Academic Research, Patent & Writing Catalogs**: Displays 7 projects, 5 writing pieces/talks, 10 Stripe inventions/patents, and 5 peer-reviewed publications with Google Scholar / Google Patents integration, venue pills, status badges, and direct citation links.
+- **Academic Research, Patent & Writing Catalogs**: Displays 9 projects, 5 writing pieces/talks, 10 Stripe inventions/patents, and 5 peer-reviewed publications with Google Scholar / Google Patents integration, venue pills, status badges, and direct citation links.
 - **1-Click BibTeX Citation Modal**: Accessible native `<dialog id="bibtex-dialog">` modal populated dynamically from `BIBTEX_DATA` dictionary with pre-formatted BibTeX citations, 1-click clipboard copy (`#bibtex-copy-btn`) with feedback state, Google Scholar outbound link, keyboard focus trapping, Escape/backdrop dismissal, and focus restoration to the trigger button.
 - **Custom 1200×630 OpenGraph Social Preview Card (`og:image`)**: High-fidelity 1200×630 pixel OpenGraph preview card (`og-image.png`) with standard 1.91:1 aspect ratio, custom dark slate aesthetics, portrait avatar glow, brand identity badges (Stripe, French flag Easter egg), 4 catalog pillars (Projects, Writing, Patents, Research), and tech chips. Linked via Open Graph metadata (`og:image`, `og:image:width`, `og:image:height`, `og:image:alt`) and Twitter Card (`twitter:card="summary_large_image"`).
 - **Security Hardening (Permissions-Policy & Anti-Clickjacking Frameguard)**:
@@ -32,7 +32,7 @@ This is a static GitHub Pages site hosting personal project showcases, mapped to
   - **Skip-to-Content Link**: Keyboard focusable `.skip-link` immediately inside `<body>` targeting `<main id="main-content">`.
   - **Landmarks & WAI-ARIA**: Tab navigation enclosed in `<nav class="site-tabs-nav" aria-label="Portfolio Sections">`; portfolio panels enclosed in `<main id="main-content">`; filter bar declares `role="toolbar"` and dynamic `aria-pressed` states.
   - **Roving Tabindex Keyboard Navigation**: Tabs implement roving `tabindex="0"` / `tabindex="-1"` with arrow key cycling, numeric shortcuts (`1`, `2`, `3`, `4`), and `Home` / `End` key boundary jumps.
-  - **Heading Hierarchy**: Semantic heading structure without skips: H1 (`header h1`) &rarr; H2 (`section h2`) &rarr; H3 (`h3.project-name` across all 26 portfolio cards).
+  - **Heading Hierarchy**: Semantic heading structure without skips: H1 (`header h1`) &rarr; H2 (`section h2`) &rarr; H3 (`h3.project-name` across all 29 portfolio cards).
   - **Canvas Visualizer Semantics**: Interactive preview canvases declare `role="img"` and descriptive `aria-label` attributes.
 - **Machine-Readable AI Standards (`llms.txt` & `llms-full.txt`)**:
   - Hosted at root `/llms.txt` adhering to [llmstxt.org](https://llmstxt.org) standard with structured markdown indexing bio, projects, writings, patents, and papers.
@@ -61,6 +61,7 @@ The main `index.html` fetches these files and sorts the project cards dynamicall
 - **stitch_by_number** - Vite + React + TypeScript app for needlepoint design (`base: './'`)
 - **photo_stacker** - Vite + React + TypeScript app for HDR exposure fusion (`base: './'`)
 - **rowing_performance** - Vite + React + Tailwind app for Concept2 rowing analytics (`base: './'`)
+- **External GitHub Showcases** - Direct portfolio cards with static timestamp sorting and interactive Canvas visualizers for [Advent of Code](https://github.com/rdrapeau/aoc), [Water Radio](https://github.com/rdrapeau/water_radio), and [1Password OPVault Extension](https://github.com/rdrapeau/1password_extension).
 
 ### Deployment & Environments
 

@@ -25,6 +25,13 @@ This document contains the unabridged text, descriptions, technical abstracts, a
 
 ## 2. Personal Projects & Simulations
 
+### Advent of Code
+- **URL**: https://github.com/rdrapeau/aoc
+- **Repository**: Built with Python (`2024`, `2025`, and `2026` daily solution suites).
+- **Status**: Live.
+- **Description**: Multi-year Python solutions for Advent of Code (2024–2026), solving daily algorithmic and mathematical programming challenges.
+- **Technical Capabilities**: Implements breadth-first and Dijkstra shortest-path graph search, Z3 SMT constraint solving, dynamic programming with memoization, flood-fill and Shapley geometry, and rotated-coordinate Manhattan trilateration.
+
 ### Financial Simulator (FiSim)
 - **URL**: https://drapeau.dev/fi_sim/
 - **Repository**: Built with Vue 3, Vite, and HTML5 Canvas.

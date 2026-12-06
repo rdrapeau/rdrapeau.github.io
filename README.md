@@ -17,6 +17,12 @@ Personal website and showcase for side projects, hosted on GitHub Pages with cus
 - **[photo_stacker](./photo_stacker/)** - HDR exposure fusion in the browser (React + TypeScript + Vite).
 - **[rowing_performance](./rowing_performance/)** - Concept2 rowing analytics and VO₂ Max estimator (React + Tailwind + Vite).
 
+## Linked GitHub Projects
+
+- **[Advent of Code](https://github.com/rdrapeau/aoc)** - Multi-year Python solutions for Advent of Code (2024–2026) featuring graph search, Z3 SMT solving, dynamic programming, and computational geometry.
+- **[Water Radio (RF Telemetry)](https://github.com/rdrapeau/water_radio)** - RTL-SDR reverse engineering and telemetry capture suite for 902–928 MHz ISM municipal utility meter broadcasts.
+- **[1Password OPVault Extension](https://github.com/rdrapeau/1password_extension)** - Manifest V3 Firefox extension connecting to the local 1Password helper app via Native Messaging.
+
 ---
 
 ## Deployment & Staging Workflows
@@ -62,7 +68,7 @@ npm run test:all
 
 ### 2. Cross-Browser E2E Tests (`e2e/`)
 - **Navigation & Tabs (`e2e/navigation.spec.mjs`)**: Tests tab switching, deep-link hash routing, and keyboard shortcuts (`1`, `2`, `3`, `4`).
-- **Filter Bar (`e2e/filter.spec.mjs`)**: Tests project filtering by status (`Live Projects (5)`, `In Development (2)`, `All (7)`).
+- **Filter Bar (`e2e/filter.spec.mjs`)**: Tests project filtering by status (`Live Projects (6)`, `In Development (3)`, `All (9)`).
 - **Interactive Visualizers (`e2e/interactive-visualizers.spec.mjs`)**: Tests canvas rendering, scrubber pointer telemetry tracking, and ensures zero uncaught runtime exceptions.
 - **Le Drapeau Easter Egg (`e2e/drapeau-easter-egg.spec.mjs`)**: Tests surname hover morphing, tap toggling, and keyboard accessibility (`Enter`/`Space`).
 - **Responsive Layout & Accessibility (`e2e/accessibility-responsive.spec.mjs`)**: Tests mobile 2x2 tab grid without horizontal overflow, dark/light theme color scheme switching, and asset load response codes.

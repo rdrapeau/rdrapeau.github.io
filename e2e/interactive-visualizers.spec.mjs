@@ -32,6 +32,7 @@ test.describe('Interactive Visualizer Widgets', () => {
         await page.goto('/');
 
         const rowingCanvas = page.locator('#canvas-rowing_performance');
+        await rowingCanvas.scrollIntoViewIfNeeded();
         await expect(rowingCanvas).toBeVisible();
 
         const box = await rowingCanvas.boundingBox();
@@ -53,6 +54,7 @@ test.describe('Interactive Visualizer Widgets', () => {
         await page.click('.filter-btn[data-filter="in-dev"]');
 
         const waterRadioCanvas = page.locator('#canvas-water_radio');
+        await waterRadioCanvas.scrollIntoViewIfNeeded();
         await expect(waterRadioCanvas).toBeVisible();
 
         const box = await waterRadioCanvas.boundingBox();
@@ -66,5 +68,27 @@ test.describe('Interactive Visualizer Widgets', () => {
 
         const metricsText = await page.locator('#metrics-water_radio').textContent();
         expect(metricsText).toMatch(/MHz · .* dB SNR/);
+    });
+
+    test('supports mouse pointer scrubbing on the Advent of Code ASCII calendar canvas', async ({ page }) => {
+        await page.goto('/');
+
+        const aocCanvas = page.locator('#canvas-aoc');
+        await aocCanvas.scrollIntoViewIfNeeded();
+        await expect(aocCanvas).toBeVisible();
+
+        const box = await aocCanvas.boundingBox();
+        expect(box).not.toBeNull();
+
+        await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.18);
+        await page.waitForTimeout(100);
+        const topRowMetrics = await page.locator('#metrics-aoc').textContent();
+        expect(topRowMetrics).toMatch(/\/\* AoC \*\/ Day \d+ \*\*/);
+
+        await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.88);
+        await page.waitForTimeout(100);
+        const bottomRowMetrics = await page.locator('#metrics-aoc').textContent();
+        expect(bottomRowMetrics).toMatch(/\/\* AoC \*\/ Day \d+ \*\*/);
+        expect(bottomRowMetrics).not.toBe(topRowMetrics);
     });
 });

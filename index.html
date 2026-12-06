@@ -1079,6 +1079,11 @@
             touch-action: pan-y;
         }
 
+        .project-preview[data-preview="aoc"] .preview-canvas-wrapper {
+            height: 126px;
+            background: #0f0f23;
+        }
+
         .preview-canvas {
             width: 100%;
             height: 100%;
@@ -2254,7 +2259,7 @@
                             <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
                         </svg>
                         <span>Projects</span>
-                        <span class="tab-badge">8</span>
+                        <span class="tab-badge">9</span>
                     </button>
                     <button class="site-tab" id="tab-writing" role="tab" aria-selected="false" aria-controls="section-writing" data-tab="writing" tabindex="-1">
                         <svg class="tab-icon" viewBox="0 0 20 20" fill="currentColor">
@@ -2286,7 +2291,7 @@
                 <div class="filter-bar fade-in" role="toolbar" aria-label="Filter projects by status">
                     <button class="filter-btn active" data-filter="live" aria-pressed="true">
                         <span class="filter-dot filter-dot-live" aria-hidden="true"></span> Live Projects
-                        <span class="filter-count" id="count-live" aria-label="5 live projects">5</span>
+                        <span class="filter-count" id="count-live" aria-label="6 live projects">6</span>
                     </button>
                     <button class="filter-btn" data-filter="in-dev" aria-pressed="false">
                         <span class="filter-dot filter-dot-dev" aria-hidden="true"></span> In Development
@@ -2294,10 +2299,41 @@
                     </button>
                     <button class="filter-btn" data-filter="all" aria-pressed="false">
                         All
-                        <span class="filter-count" id="count-all" aria-label="8 total projects">8</span>
+                        <span class="filter-count" id="count-all" aria-label="9 total projects">9</span>
                     </button>
                 </div>
             <div class="projects">
+                <a href="https://github.com/rdrapeau/aoc" class="project fade-in" data-status="live" target="_blank"
+                    rel="noopener noreferrer">
+                    <div class="project-top">
+                        <div class="project-header">
+                            <h3 class="project-name">
+                                <svg class="project-favicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+                                    <rect width="48" height="48" rx="10" fill="#0f0f23" />
+                                    <path d="M24 6.5l2.2 4.5 5 .7-3.6 3.5.9 5L24 17.8l-4.5 2.4.9-5-3.6-3.5 5-.7L24 6.5z" fill="#ffff66" />
+                                    <path d="M24 19l-9.5 9.5h5.8L15.5 36h17l-4.8-7.5h5.8L24 19z" fill="#00cc00" />
+                                    <rect x="21.5" y="36" width="5" height="5" rx="1" fill="#9b715b" />
+                                </svg>
+                                Advent of Code
+                            </h3>
+                            <span class="spotlight-badge">Featured</span>
+                        </div>
+                        <div class="project-description">Multi-year Python solutions for Advent of Code (2024–2026) — tackling daily algorithmic puzzles with BFS/Dijkstra graph search, Z3 SMT constraint solving, dynamic programming, and Manhattan trilateration.</div>
+                        <div class="project-preview" data-preview="aoc">
+                            <div class="preview-header">
+                                <span class="preview-engine-tag">AoC ASCII Calendar</span>
+                                <span class="preview-metrics" id="metrics-aoc">2024–2026 · 74+ **</span>
+                            </div>
+                            <div class="preview-canvas-wrapper">
+                                <canvas class="preview-canvas" id="canvas-aoc" role="img" aria-label="Animated Advent of Code ASCII workshop calendar with flying reindeer sleigh, conveyor belt, reactor glow, and gold stars"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-date">Last updated: Dec 2026</span>
+                        <span class="external-arrow">↗</span>
+                    </div>
+                </a>
                 <a href="./fi_sim/" class="project project-in-dev fade-in" data-status="in-dev">
                     <div class="project-top">
                         <div class="project-header">
@@ -2950,6 +2986,7 @@
         
         // Static timestamps for project links that do not have build-info.json
         const staticTimestamps = {
+            'https://github.com/rdrapeau/aoc': new Date('2026-12-06T18:49:03.000Z').toISOString(),
             'https://github.com/rdrapeau/1password_extension': new Date('2026-02-01T00:00:00.000Z').toISOString(),
             'https://github.com/rdrapeau/water_radio': new Date('2026-09-29T00:00:00.000Z').toISOString()
         };
@@ -3925,7 +3962,364 @@
                 return { draw };
             }
 
+            // 9. Advent of Code: Animated ASCII Workshop Calendar & Flying Reindeer Caravan
+            function initAdventOfCode() {
+                const canvas = document.getElementById('canvas-aoc');
+                const metricsEl = document.getElementById('metrics-aoc');
+                if (!canvas) return;
+
+                let hoverRow = -1;
+                let animId = null;
+
+                // Authentic AoC color palette (#0f0f23 terminal theme)
+                const C = {
+                    bg: '#0f0f23',
+                    hoverBg: 'rgba(119, 119, 165, 0.24)',
+                    w: '#ffffff',
+                    a: '#999999',
+                    m: '#aabccc',
+                    n: '#9b715b',
+                    t: '#5a4034',
+                    f: '#00aa00',
+                    g: '#00ff00',
+                    r: '#ff3333',
+                    y: '#ffff66',
+                    o: '#ff9900',
+                    u: '#2288ff',
+                    v: '#bb66ff',
+                    c: '#00ffff',
+                    e: '#00aaaa',
+                    b: '#feda1b',
+                    day: '#cccccc'
+                };
+
+                // Curated 7-row slice of the AoC ASCII workshop calendar (with live animated tokens)
+                const calendarRows = [
+                    {
+                        day: ' 1',
+                        label: 'Day 1 ** · Secret Entrance',
+                        segs: [
+                            [' .\' .   \'\'  ', 'w'], ['____', 'w'], ['   .    \'  ', 'w'], ['*', 'Y'],
+                            ['  ..        \'    .  ', 'w'], ['<', 'o'], ['o', 'w'], ['  \'     \'', 'w']
+                        ]
+                    },
+                    {
+                        day: ' 3',
+                        label: 'Day 3 ** · Lobby Escalators',
+                        segs: [
+                            ['________/', 'w'], ['O___', 'a'], ['\\______', 'w'], ['|', 'r'],
+                            ['____', 'w'], ['|_&_%_', 'a'], ['||', 'm'], ['_', 'a'], ['o', 'u'], ['o', 'o'],
+                            ['_^=_[ \\|', 'a'], ['..\'', 'g'], ['  []_[]_//_|', 'm']
+                        ]
+                    },
+                    {
+                        day: ' 5',
+                        label: 'Day 5 ** · Cafeteria Furnace',
+                        segs: [
+                            ['|', 'a'], ['_\\', 'f'], ['_', 'a'], ['|', 'w'], ['^', 'FLAME'], ['|', 'w'],
+                            ['_]_|', 'm'], ['==', 'n'], ['|_', 'm'], ['T_T_T_T', 'n'], ['_...\'  ', 't'],
+                            ['\'', 'r'], ['\'', 'g'], ['\'', 'r'], ['\'', 'g'], ['\'', 'r'], ['\'', 'g'],
+                            ['  // ', 'm'], ['@@@', 'w'], ['|', 'a']
+                        ]
+                    },
+                    {
+                        day: ' 7',
+                        label: 'Day 7 ** · Laboratories',
+                        segs: [
+                            ['|', 'a'], ['^', 'g'], ['@ ', 'v'], ['|  ', 'a'], ['1  2  3 ', 'm'],
+                            ['() ', 'f'], ['|  | ', 'a'], ['\'..\'', 'r'], ['/ \\', 'n'], ['\'..\'', 'g'],
+                            ['   \\\\\\  ', 'm'], ['| ', 'a'], ['|', 'm'], [' |', 'a']
+                        ]
+                    },
+                    {
+                        day: ' 9',
+                        label: 'Day 9 ** · Gift Conveyor',
+                        segs: [
+                            ['[    ', 'n'], ['|', 'm'], ['(', 'u'], ['__', 'b'], [') ', 'u'],
+                            ['[ ', 'n'], ['', 'CONVEYOR'], [' ] ', 'n'], ['\\ ', 'm'], ['|__|  ', 'a'],
+                            ['[  ]  ', 'u'], ['\'', 'g'], ['\'', 'r'], ['\'', 'g'], ['\'', 'r'], ['\'', 'g'], ['\'', 'r'],
+                            [' |', 'a']
+                        ]
+                    },
+                    {
+                        day: '11',
+                        label: 'Day 11 ** · Reactor Core',
+                        segs: [
+                            ['|_', 'a'], ['|', 'm'], ['..\'', 'FLICKER'], ['|', 'm'], ['_', 'a'],
+                            ['(', 'm'], ['', 'REACTOR'], [')', 'm'], ['_| |   ', 'a'],
+                            ['*', 'Y'], ['  ', 'a'], ['()', 'f'], ['  ', 'a'], ['*', 'Y'],
+                            ['  ', 'a'], ['()', 'f'], ['  ', 'a'], ['*', 'Y'], ['   |', 'a']
+                        ]
+                    },
+                    {
+                        day: '12',
+                        label: 'Day 12 ** · Christmas Tree Finale',
+                        segs: [
+                            [' .  ', 't'], ['\'------\'  \'---#', 'm'], ['_', 'a'],
+                            ['<<^', 'f'], ['o', 'o'], ['>', 'f'], ['__', 'a'],
+                            ['<', 'f'], ['o', 'y'], ['^>>', 'f'], ['__', 'a'],
+                            ['<<^>', 'f'], ['o', 'u'], ['__', 'a'],
+                            ['<<^', 'f'], ['o', 'r'], ['>', 'f'], ['_|', 'a']
+                        ]
+                    }
+                ];
+
+                const conveyorItems = [
+                    { ch: 'o', color: '#00ffff' },
+                    { ch: '&', color: '#ff3333' },
+                    { ch: '@', color: '#bb66ff' },
+                    { ch: '^', color: '#00ff00' },
+                    { ch: ';', color: '#00aaaa' },
+                    { ch: 'o', color: '#ff9900' },
+                    { ch: '%', color: '#ffff66' }
+                ];
+
+                function lerpHexCyanBlue(phase) {
+                    const t = 0.5 + 0.5 * Math.sin(phase);
+                    const g = Math.round(136 + t * 119);
+                    return `rgb(0, ${g}, 255)`;
+                }
+
+                function draw() {
+                    const setup = setupCanvas(canvas);
+                    if (!setup) return;
+                    const { ctx, width, height } = setup;
+
+                    const now = prefersReducedMotion ? 4.2 : performance.now() * 0.001;
+
+                    // Fill classic Advent of Code #0f0f23 midnight background
+                    ctx.fillStyle = C.bg;
+                    ctx.fillRect(0, 0, width, height);
+
+                    const fontSize = width < 360 ? 9 : 10;
+                    ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+                    ctx.textBaseline = 'middle';
+                    const chW = ctx.measureText('M').width || (fontSize * 0.6);
+
+                    const padX = 12;
+                    const padY = 6;
+                    const rowH = (height - padY * 2) / calendarRows.length;
+                    const idealBlockW = chW * 61;
+                    const blockW = Math.min(width - padX * 2, idealBlockW);
+                    const blockX = Math.max(padX, Math.floor((width - blockW) / 2));
+                    const dayX = blockX + blockW - chW * 5;
+                    const clipRightX = Math.max(blockX + 40, dayX - chW * 1.2);
+
+                    // Subtle twinkling background stars in outer night-sky margins on wide cards
+                    if (blockX > padX + 24) {
+                        const marginStars = [
+                            [0.05, 0.18, '.'], [0.11, 0.45, '\''], [0.07, 0.76, '*'],
+                            [0.89, 0.22, '\''], [0.94, 0.56, '.'], [0.91, 0.82, '*']
+                        ];
+                        marginStars.forEach(([rx, ry, glyph], idx) => {
+                            const sx = width * rx;
+                            const sy = height * ry;
+                            if (sx < blockX - 10 || sx > blockX + blockW + 10) {
+                                const twinkle = 0.35 + 0.45 * Math.sin(now * 2.1 + idx * 1.7);
+                                ctx.fillStyle = glyph === '*' ? `rgba(255, 255, 102, ${twinkle.toFixed(2)})` : `rgba(170, 188, 204, ${(twinkle * 0.6).toFixed(2)})`;
+                                ctx.fillText(glyph, sx, sy);
+                            }
+                        });
+                    }
+
+                    // Flying Santa Sleigh + 7 Reindeer + Red-Nosed Rudolph Caravan (#caravan)
+                    const caravanSpan = width + 165;
+                    const sleighX = ((now * 38) % caravanSpan) - 145;
+                    const skyBaseY = padY + rowH * 0.52;
+
+                    // Sleigh (authentic AoC #sleigh:before — mirrored rotated "J" in crimson)
+                    const sleighBob = Math.sin(now * 2.4) * 2.6;
+                    if (sleighX > -20 && sleighX < width + 20) {
+                        ctx.save();
+                        ctx.translate(sleighX + 4, skyBaseY + sleighBob + 1);
+                        ctx.scale(-1, 1);
+                        ctx.rotate(Math.PI / 2);
+                        ctx.fillStyle = '#cc2222';
+                        ctx.font = `bold ${fontSize + 3}px "JetBrains Mono", monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('J', 0, 0);
+                        ctx.restore();
+                    }
+
+                    ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    for (let r = 1; r <= 7; r++) {
+                        const rx = sleighX + r * 16;
+                        const bob = Math.sin(now * 2.4 - r * 0.55) * 2.8;
+                        const ry = skyBaseY + bob;
+                        if (rx < -15 || rx > width + 15) continue;
+
+                        if (r === 7) {
+                            // Rudolph (#rudolph:before — glowing red * nose at front of caravan)
+                            ctx.save();
+                            ctx.fillStyle = '#ff2222';
+                            ctx.shadowColor = '#ff0000';
+                            ctx.shadowBlur = 8;
+                            ctx.fillText('*', rx, ry + 1);
+                            ctx.fillText('*', rx, ry + 1);
+                            ctx.restore();
+                        } else {
+                            ctx.fillStyle = '#aaaaaa';
+                            ctx.fillText('*', rx, ry - 1.5);
+                            ctx.save();
+                            ctx.font = `${Math.max(7, fontSize - 2)}px "JetBrains Mono", monospace`;
+                            ctx.fillStyle = 'rgba(170, 170, 170, 0.8)';
+                            ctx.fillText('*', rx + 6, ry + 4);
+                            ctx.restore();
+                        }
+                    }
+
+                    // Render each ASCII calendar row + animated tokens + right-aligned Day **
+                    calendarRows.forEach((row, rIdx) => {
+                        const ry = padY + rIdx * rowH + rowH / 2;
+
+                        if (rIdx === hoverRow) {
+                            ctx.fillStyle = C.hoverBg;
+                            ctx.fillRect(Math.max(4, blockX - 6), padY + rIdx * rowH, Math.min(width - 8, blockW + 12), rowH);
+                        }
+
+                        // Clip ASCII art before the right-hand Day ** column so narrow mobile never overlaps
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(0, padY + rIdx * rowH, clipRightX, rowH);
+                        ctx.clip();
+
+                        let cx = blockX;
+                        for (const [text, token] of row.segs) {
+                            if (token === 'CONVEYOR') {
+                                // Stepping conveyor belt [ o & @ ^ ; o % ] with scanner glow
+                                const stepShift = Math.floor(now * 2.6);
+                                const slots = 11;
+                                for (let s = 0; s < slots; s++) {
+                                    const itemIdx = (s + stepShift) % conveyorItems.length;
+                                    const showItem = ((s + stepShift) % 2 === 0);
+                                    const slotX = cx + s * chW;
+                                    if (showItem) {
+                                        const item = conveyorItems[itemIdx];
+                                        const isScanned = (s === 4 || s === 5);
+                                        ctx.save();
+                                        ctx.fillStyle = item.color;
+                                        if (isScanned) {
+                                            ctx.shadowColor = item.color;
+                                            ctx.shadowBlur = 7;
+                                        } else {
+                                            ctx.globalAlpha = s > 5 ? 0.55 : 0.92;
+                                        }
+                                        ctx.fillText(item.ch, slotX, ry);
+                                        ctx.restore();
+                                    } else {
+                                        ctx.fillStyle = 'rgba(155, 113, 91, 0.35)';
+                                        ctx.fillText('·', slotX, ry);
+                                    }
+                                }
+                                cx += slots * chW;
+                            } else if (token === 'REACTOR') {
+                                // 5-stage phase-shifted cyan/blue reactor core (:::::)
+                                for (let k = 0; k < 5; k++) {
+                                    ctx.save();
+                                    const col = lerpHexCyanBlue(now * Math.PI * 2 - k * 0.65);
+                                    ctx.fillStyle = col;
+                                    ctx.shadowColor = '#00ffff';
+                                    ctx.shadowBlur = 4;
+                                    ctx.fillText(':', cx + k * chW, ry);
+                                    ctx.restore();
+                                }
+                                cx += 5 * chW;
+                            } else if (token === 'FLAME') {
+                                ctx.save();
+                                const pulse = 5 + Math.sin(now * 9.5) * 3;
+                                ctx.fillStyle = '#ff9900';
+                                ctx.shadowColor = '#ff9900';
+                                ctx.shadowBlur = pulse;
+                                ctx.fillText(text, cx, ry);
+                                ctx.restore();
+                                cx += text.length * chW;
+                            } else if (token === 'FLICKER') {
+                                for (let k = 0; k < text.length; k++) {
+                                    const bright = Math.sin(now * 11 + k * 2.7) > -0.25 ? 1 : 0.42;
+                                    ctx.fillStyle = `rgba(255, 60, 60, ${bright})`;
+                                    ctx.fillText(text[k], cx + k * chW, ry);
+                                }
+                                cx += text.length * chW;
+                            } else if (token === 'Y') {
+                                ctx.save();
+                                ctx.fillStyle = C.y;
+                                ctx.shadowColor = C.y;
+                                ctx.shadowBlur = 6;
+                                ctx.fillText(text, cx, ry);
+                                ctx.restore();
+                                cx += text.length * chW;
+                            } else {
+                                ctx.fillStyle = C[token] || C.a;
+                                ctx.fillText(text, cx, ry);
+                                cx += text.length * chW;
+                            }
+                        }
+                        ctx.restore();
+
+                        // Right-aligned Day number + glowing ** stars
+                        ctx.fillStyle = rIdx === hoverRow ? '#ffffff' : C.day;
+                        ctx.fillText(row.day, dayX, ry);
+
+                        ctx.save();
+                        ctx.fillStyle = C.y;
+                        ctx.shadowColor = C.y;
+                        ctx.shadowBlur = rIdx === hoverRow ? 8 : 4;
+                        ctx.fillText('**', dayX + chW * 3, ry);
+                        ctx.restore();
+                    });
+
+                    if (metricsEl) {
+                        if (hoverRow >= 0 && hoverRow < calendarRows.length) {
+                            metricsEl.textContent = `/* AoC */ ${calendarRows[hoverRow].label}`;
+                        } else {
+                            metricsEl.textContent = '2024–2026 · 74+ **';
+                        }
+                    }
+                }
+
+                function loop() {
+                    draw();
+                    animId = requestAnimationFrame(loop);
+                }
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !prefersReducedMotion) {
+                            if (!animId) loop();
+                        } else {
+                            if (animId) cancelAnimationFrame(animId);
+                            animId = null;
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                observer.observe(canvas);
+
+                const wrapper = canvas.parentElement;
+                wrapper.addEventListener('click', (e) => e.preventDefault());
+                wrapper.addEventListener('pointermove', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const ry = (e.clientY - rect.top - 6) / Math.max(1, rect.height - 12);
+                    const idx = Math.max(0, Math.min(calendarRows.length - 1, Math.floor(ry * calendarRows.length)));
+                    if (idx !== hoverRow) {
+                        hoverRow = idx;
+                        draw();
+                    }
+                });
+                wrapper.addEventListener('pointerleave', () => {
+                    hoverRow = -1;
+                    draw();
+                });
+
+                draw();
+                return { draw };
+            }
+
             const vizList = [
+                initAdventOfCode(),
                 initFiSim(),
                 initOrgPlanning(),
                 initConnections(),
