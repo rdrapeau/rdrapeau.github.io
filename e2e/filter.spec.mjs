@@ -5,15 +5,20 @@ test.describe('Projects Filter Bar', () => {
         await page.goto('/');
     });
 
-    test('defaults to Live Projects filter on initial load', async ({ page }) => {
+    test('defaults to Live Projects filter on initial load and highlights Advent of Code', async ({ page }) => {
         const liveBtn = page.locator('.filter-btn[data-filter="live"]');
         await expect(liveBtn).toHaveClass(/active/);
 
         const visibleProjects = page.locator('#section-projects .project:not(.hidden)');
-        await expect(visibleProjects).toHaveCount(5);
+        await expect(visibleProjects).toHaveCount(6);
 
         const hiddenProjects = page.locator('#section-projects .project.hidden');
         await expect(hiddenProjects).toHaveCount(3);
+
+        // Verify Advent of Code sorts to the top and receives Featured spotlight
+        const firstVisible = visibleProjects.first();
+        await expect(firstVisible).toHaveAttribute('href', 'https://github.com/rdrapeau/aoc');
+        await expect(firstVisible).toHaveClass(/\bproject-spotlight\b/);
     });
 
     test('filters to In Development projects when clicked', async ({ page }) => {
@@ -37,7 +42,7 @@ test.describe('Projects Filter Bar', () => {
         await expect(allBtn).toHaveClass(/active/);
 
         const visibleProjects = page.locator('#section-projects .project:not(.hidden)');
-        await expect(visibleProjects).toHaveCount(8);
+        await expect(visibleProjects).toHaveCount(9);
 
         const hiddenProjects = page.locator('#section-projects .project.hidden');
         await expect(hiddenProjects).toHaveCount(0);
@@ -48,9 +53,9 @@ test.describe('Projects Filter Bar', () => {
         await expect(page.locator('#section-projects .project:not(.hidden)')).toHaveCount(3);
 
         await page.click('.filter-btn[data-filter="live"]');
-        await expect(page.locator('#section-projects .project:not(.hidden)')).toHaveCount(5);
+        await expect(page.locator('#section-projects .project:not(.hidden)')).toHaveCount(6);
 
         await page.click('.filter-btn[data-filter="all"]');
-        await expect(page.locator('#section-projects .project:not(.hidden)')).toHaveCount(8);
+        await expect(page.locator('#section-projects .project:not(.hidden)')).toHaveCount(9);
     });
 });

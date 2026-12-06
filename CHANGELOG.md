@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-06] - Add Advent of Code Project Highlight & Animated ASCII Calendar Visualizer
+
+### Added
+- **New Live Project Card — Advent of Code (`https://github.com/rdrapeau/aoc`)**:
+  - Highlighted multi-year Python solutions for Advent of Code (2024–2026) covering BFS/Dijkstra graph search, Z3 SMT constraint solving, dynamic programming, and Manhattan trilateration.
+  - Configured Dec 2026 timestamp in `staticTimestamps` so Advent of Code dynamically sorts as the top Featured (`project-spotlight`) live project.
+  - Built an animated Advent of Code `#0f0f23` ASCII workshop calendar visualizer (`#canvas-aoc`) featuring the flying sleigh & bobbing reindeer caravan led by red-nosed Rudolph, stepping gift conveyor belt, phase-shifted cyan/blue `(:::::)` reactor core, flickering furnace embers, glowing `**` gold stars, and interactive row hover highlighting (`#metrics-aoc`).
+- **Navigation & Filter Badge Synchronization**:
+  - Updated Projects tab badge count to `9`, Live Projects filter badge to `6`, and All Projects filter badge to `9`.
+- **Synchronized Documentation & LLM Dossiers**:
+  - Updated `llms.txt`, `llms-full.txt`, `README.md`, and `TECH.md` with the Advent of Code project entry and updated catalog counts.
+- **Automated Verification**:
+  - Added structural integrity tests in `test/html-structure.test.mjs` and Playwright E2E tests in `e2e/filter.spec.mjs`, `e2e/interactive-visualizers.spec.mjs`, and `e2e/navigation.spec.mjs`.
+
 ## [2026-10-23] - Scaling Radar Machine Learning Article in Writing & Talks
 
 ### Added
