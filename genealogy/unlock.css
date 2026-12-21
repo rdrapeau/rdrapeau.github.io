@@ -1,0 +1,295 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --paper-light: #fafbf8;
+  --paper-dark: #0b1411;
+  --surface-light: #f2f5ee;
+  --surface-dark: #12211c;
+  --card-light: #ffffff;
+  --card-dark: #172b24;
+
+  --ink-light: #14392f;
+  --ink-dark: #eef4f0;
+  --mid-light: #4a6259;
+  --mid-dark: #a6beb4;
+  --muted-light: #5c7269;
+  --muted-dark: #87a196;
+
+  --moss-light: #285947;
+  --moss-dark: #74b99c;
+  --moss-ink-light: #ffffff;
+  --moss-ink-dark: #0b1411;
+  --line-light: #c9d6cd;
+  --line-dark: #284237;
+  --line-strong-light: #7c9385;
+  --line-strong-dark: #4f7967;
+  --error-light: #9e2a2b;
+  --error-dark: #f29b9b;
+
+  --paper: var(--paper-light);
+  --surface: var(--surface-light);
+  --card: var(--card-light);
+  --ink: var(--ink-light);
+  --mid: var(--mid-light);
+  --muted: var(--muted-light);
+  --moss: var(--moss-light);
+  --moss-ink: var(--moss-ink-light);
+  --line: var(--line-light);
+  --line-strong: var(--line-strong-light);
+  --error: var(--error-light);
+
+  color-scheme: light dark;
+  accent-color: var(--moss);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --paper: var(--paper-dark);
+    --surface: var(--surface-dark);
+    --card: var(--card-dark);
+    --ink: var(--ink-dark);
+    --mid: var(--mid-dark);
+    --muted: var(--muted-dark);
+    --moss: var(--moss-dark);
+    --moss-ink: var(--moss-ink-dark);
+    --line: var(--line-dark);
+    --line-strong: var(--line-strong-dark);
+    --error: var(--error-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --paper: var(--paper-dark);
+  --surface: var(--surface-dark);
+  --card: var(--card-dark);
+  --ink: var(--ink-dark);
+  --mid: var(--mid-dark);
+  --muted: var(--muted-dark);
+  --moss: var(--moss-dark);
+  --moss-ink: var(--moss-ink-dark);
+  --line: var(--line-dark);
+  --line-strong: var(--line-strong-dark);
+  --error: var(--error-dark);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.unlock-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--moss) 8%, transparent), transparent 48%),
+    var(--paper);
+}
+
+.unlock-card {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 14px 36px -18px color-mix(in srgb, #000 28%, transparent);
+}
+
+.unlock-kicker {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-block-end: 0.45rem;
+}
+
+.unlock-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.unlock-lead {
+  margin: 0 0 1.5rem;
+  font-size: 0.94rem;
+  color: var(--mid);
+}
+
+.unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.passphrase-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  font-family: var(--font-mono);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.45rem;
+}
+
+.passphrase-input[aria-invalid="true"],
+.passphrase-input:user-invalid {
+  border-color: var(--error);
+}
+
+.visibility-btn {
+  flex: 0 0 auto;
+  min-height: 48px;
+  min-width: 4.5rem;
+  padding: 0 0.85rem;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.visibility-btn:hover {
+  border-color: var(--moss);
+}
+
+.field-hint {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
+.tab-checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 0.88rem;
+  color: var(--mid);
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+
+.unlock-submit-btn {
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--moss-ink);
+  background: var(--moss);
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.unlock-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.unlock-submit-btn:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .unlock-submit-btn,
+  .visibility-btn,
+  .passphrase-input {
+    transition: border-color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+  }
+}
+
+.unlock-status {
+  min-height: 1.4em;
+  font-size: 0.86rem;
+  color: var(--mid);
+}
+
+.unlock-status[data-state="error"] {
+  color: var(--error);
+  font-weight: 500;
+}
+
+.unlock-footer {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .passphrase-input,
+  .visibility-btn,
+  .unlock-submit-btn {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .unlock-card {
+    padding: 1.35rem;
+  }
+}

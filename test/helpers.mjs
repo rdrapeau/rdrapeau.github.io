@@ -83,6 +83,12 @@ export function getTabBadgeCount(html, tabId) {
 }
 
 /**
+ * Unlisted routes intentionally omitted from the main landing page, llms.txt,
+ * and public subproject portfolio cards.
+ */
+export const UNLISTED_ROUTES = new Set(['genealogy']);
+
+/**
  * Returns all direct subdirectories in root that are projects.
  */
 export function getSubprojects() {
@@ -99,7 +105,8 @@ export function getSubprojects() {
         'coverage',
         'test-results',
         'playwright-report',
-        '.playwright'
+        '.playwright',
+        ...UNLISTED_ROUTES
     ]);
 
     const entries = fs.readdirSync(ROOT_DIR, { withFileTypes: true });
