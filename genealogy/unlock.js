@@ -162,7 +162,7 @@ function mountArchive(payload, vaultDigest) {
   styleEl.textContent = payload.css || "";
   document.head.appendChild(styleEl);
 
-  document.title = payload.title || "Private Archive";
+  document.title = payload.title || "Drapeau & Jallits · Family Archive";
   document.body.innerHTML = payload.bodyHtml || "";
 
   const headerActions = document.querySelector(".header-actions");
