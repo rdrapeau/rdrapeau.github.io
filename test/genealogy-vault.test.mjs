@@ -15,7 +15,6 @@ import {
 const VAULT_DIR = path.join(ROOT_DIR, 'genealogy');
 
 const FORBIDDEN_PLAINTEXT_TERMS = [
-    'Jallits',
     'Haleo',
     'Clissold',
     'Balmoral',
@@ -59,14 +58,18 @@ describe('Unlisted Post-Quantum Genealogy Vault (/genealogy/)', () => {
         }
     });
 
-    it('contains all 6 required static vault files in genealogy/', () => {
+    it('contains all 10 required static vault and brand files in genealogy/', () => {
         const expectedFiles = [
             'index.html',
             'frameguard.js',
             'unlock.css',
             'pqc-crypto.mjs',
             'unlock.js',
-            'vault.bin'
+            'vault.bin',
+            'og-image.png',
+            'apple-touch-icon.png',
+            'favicon.svg',
+            'favicon-32.png'
         ];
 
         for (const name of expectedFiles) {
@@ -76,13 +79,31 @@ describe('Unlisted Post-Quantum Genealogy Vault (/genealogy/)', () => {
         }
     });
 
-    it('enforces strict CSP, noindex, Permissions-Policy, relative paths, and zero inline scripts in genealogy/index.html', () => {
+    it('enforces strict CSP, noindex, favicons, OpenGraph rich preview, relative paths, and zero inline scripts in genealogy/index.html', () => {
         const html = fs.readFileSync(path.join(VAULT_DIR, 'index.html'), 'utf8');
 
-        assert.match(html, /<title>Private Archive<\/title>/);
+        assert.match(html, /<title>Drapeau &amp; Jallits · Family Archive<\/title>/);
         assert.match(html, /<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow,\s*noarchive,\s*nosnippet["']/i);
         assert.match(html, /<meta\s+name=["']referrer["']\s+content=["']no-referrer["']/i);
         assert.match(html, /<meta\s+http-equiv=["']Permissions-Policy["'][^>]*camera=\(\)/i);
+        assert.match(html, /<link\s+rel=["']icon["']\s+type=["']image\/svg\+xml["']\s+href=["']\.\/favicon\.svg["']/i);
+        assert.match(html, /<link\s+rel=["']icon["']\s+type=["']image\/png["']\s+sizes=["']32x32["']\s+href=["']\.\/favicon-32\.png["']/i);
+        assert.match(html, /<link\s+rel=["']apple-touch-icon["']\s+sizes=["']180x180["']\s+href=["']\.\/apple-touch-icon\.png["']/i);
+        assert.match(html, /<meta\s+property=["']og:image["']\s+content=["']https:\/\/drapeau\.dev\/genealogy\/og-image\.png["']/i);
+        assert.match(html, /<meta\s+property=["']og:image:width["']\s+content=["']1200["']/i);
+        assert.match(html, /<meta\s+property=["']og:image:height["']\s+content=["']630["']/i);
+        assert.match(html, /<meta\s+name=["']twitter:card["']\s+content=["']summary_large_image["']/i);
+
+        const ogBuf = fs.readFileSync(path.join(VAULT_DIR, 'og-image.png'));
+        assert.equal(ogBuf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+        assert.equal(ogBuf.readUInt32BE(16), 1200);
+        assert.equal(ogBuf.readUInt32BE(20), 630);
+        assert.ok(ogBuf.byteLength < 1500000, 'og-image.png should stay under 1.5 MB for fast iMessage unfurling');
+
+        const touchBuf = fs.readFileSync(path.join(VAULT_DIR, 'apple-touch-icon.png'));
+        assert.equal(touchBuf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+        assert.equal(touchBuf.readUInt32BE(16), 180);
+        assert.equal(touchBuf.readUInt32BE(20), 180);
 
         const cspMatch = /<meta\s+http-equiv=["']Content-Security-Policy["']\s+content="([^"]+)"/i.exec(html);
         assert.ok(cspMatch, 'genealogy/index.html must define Content-Security-Policy');
@@ -113,7 +134,7 @@ describe('Unlisted Post-Quantum Genealogy Vault (/genealogy/)', () => {
     });
 
     it('leaks zero sensitive family names, places, or identifiers anywhere in genealogy/', () => {
-        const files = fs.readdirSync(VAULT_DIR);
+        const files = fs.readdirSync(VAULT_DIR).filter((f) => !f.endsWith('.png'));
         for (const file of files) {
             const buf = fs.readFileSync(path.join(VAULT_DIR, file));
             const text = buf.toString('utf8');

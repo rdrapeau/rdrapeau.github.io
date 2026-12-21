@@ -24,8 +24,19 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
 
         await page.emulateMedia({ colorScheme: 'light' });
         await page.goto('/genealogy/');
-        await expect(page).toHaveTitle('Private Archive');
+        await expect(page).toHaveTitle('Drapeau & Jallits · Family Archive');
         await expect(page.locator('#unlock-heading')).toHaveText('Private Archive');
+
+        for (const asset of [
+            { path: '/genealogy/og-image.png', mime: 'image/png' },
+            { path: '/genealogy/apple-touch-icon.png', mime: 'image/png' },
+            { path: '/genealogy/favicon-32.png', mime: 'image/png' },
+            { path: '/genealogy/favicon.svg', mime: 'image/svg+xml' }
+        ]) {
+            const resp = await page.request.get(asset.path);
+            expect(resp.status()).toBe(200);
+            expect(resp.headers()['content-type']).toContain(asset.mime);
+        }
         await expect(page.locator('#passphrase-input')).toHaveAttribute('type', 'password');
 
         // Toggle passphrase visibility
@@ -146,7 +157,7 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
         // Clicking Lock wipes IndexedDB and restores lock screen
         await page.click('#vault-lock-btn');
         await expect(page.locator('#unlock-form')).toBeVisible();
-        await expect(page).toHaveTitle('Private Archive');
+        await expect(page).toHaveTitle('Drapeau & Jallits · Family Archive');
 
         expect(consoleErrors).toEqual([]);
     });
