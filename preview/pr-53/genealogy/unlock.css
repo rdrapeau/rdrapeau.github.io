@@ -262,19 +262,6 @@ html, body {
   font-weight: 500;
 }
 
-.unlock-footer {
-  margin-block-start: 1.5rem;
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
 :focus-visible {
   outline: 3px solid var(--moss);
   outline-offset: 2px;
