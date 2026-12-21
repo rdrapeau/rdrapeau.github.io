@@ -8,7 +8,7 @@ import {
     wrapSecretKeySlot,
     encryptVaultPayload,
     decryptVaultPayload,
-    decryptVaultWithSessionKey,
+    decryptVaultWithCryptoKey,
     parseVaultHeader
 } from '../genealogy/pqc-crypto.mjs';
 
@@ -165,13 +165,20 @@ describe('Unlisted Post-Quantum Genealogy Vault (/genealogy/)', () => {
         };
 
         const encrypted = await encryptVaultPayload(publicKey, [slot], samplePayload);
-        const decrypted = await decryptVaultPayload(encrypted, pass, { exportSessionKey: true });
+        const decrypted = await decryptVaultPayload(encrypted, pass);
 
         assert.deepEqual(decrypted.payload, samplePayload);
-        assert.ok(decrypted.sessionKeyB64 && decrypted.sessionKeyB64.length > 20);
+        assert.ok(decrypted.payloadCryptoKey, 'Expected non-extractable CryptoKey');
+        assert.equal(decrypted.payloadCryptoKey.extractable, false, 'CryptoKey must be non-extractable');
+        assert.deepEqual(decrypted.payloadCryptoKey.usages, ['decrypt']);
 
-        const sessionDecrypted = await decryptVaultWithSessionKey(encrypted, decrypted.sessionKeyB64);
-        assert.deepEqual(sessionDecrypted.payload, samplePayload);
+        await assert.rejects(
+            () => globalThis.crypto.subtle.exportKey('raw', decrypted.payloadCryptoKey),
+            /extractable|InvalidAccessError/i
+        );
+
+        const persistedDecrypted = await decryptVaultWithCryptoKey(encrypted, decrypted.payloadCryptoKey);
+        assert.deepEqual(persistedDecrypted.payload, samplePayload);
 
         // Tamper 1 byte inside the JSON header (AAD check must fail)
         const tampered = new Uint8Array(encrypted);

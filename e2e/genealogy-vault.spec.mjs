@@ -52,7 +52,7 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
         expect(concealed).toBe(true);
     });
 
-    test('rejects an invalid passphrase and decrypts/mounts/locks a synthetic PQCVLT01 archive in browser', async ({ page }) => {
+    test('rejects an invalid passphrase and persists non-extractable CryptoKey in IndexedDB across tabs', async ({ context, page }) => {
         const testPass = 'synthetic-browser-e2e-passphrase-2026';
         const { publicKey, secretKey } = generateKemKeypair();
         const slot = await wrapSecretKeySlot(publicKey, secretKey, testPass, 'primary', {
@@ -74,7 +74,7 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
 
         const vaultBytes = Buffer.from(await encryptVaultPayload(publicKey, [slot], syntheticPayload));
 
-        await page.route('**/genealogy/vault.bin', async (route) => {
+        await context.route('**/genealogy/vault.bin', async (route) => {
             await route.fulfill({
                 status: 200,
                 contentType: 'application/octet-stream',
@@ -89,6 +89,7 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
         page.on('pageerror', (err) => consoleErrors.push(err.message));
 
         await page.goto('/genealogy/');
+        await expect(page.locator('#remember-device-checkbox')).toBeVisible();
 
         // Wrong passphrase must fail cleanly without unlocking
         await page.fill('#passphrase-input', 'definitely-wrong-passphrase');
@@ -96,8 +97,8 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
         await expect(page.locator('#unlock-status')).toHaveAttribute('data-state', 'error');
         await expect(page.locator('#unlock-form')).toBeVisible();
 
-        // Correct passphrase with tab persistence checked must decrypt & mount DOM + Blob JS
-        await page.check('#remember-tab-checkbox');
+        // Correct passphrase with "Remember this browser for 30 days" checked
+        await page.check('#remember-device-checkbox');
         await page.fill('#passphrase-input', testPass);
         await page.click('#unlock-btn');
 
@@ -105,11 +106,44 @@ test.describe('Unlisted /genealogy/ Post-Quantum Vault', () => {
         await expect(page).toHaveTitle('Synthetic Mounted Register');
         await expect(page.locator('#vault-lock-btn')).toBeVisible();
 
-        // Reloading the same tab auto-unlocks via sessionStorage
-        await page.reload();
-        await expect(page.locator('#mounted-flag')).toHaveText('js-executed');
+        // Verify zero cookies, zero localStorage vault keys, and non-extractable CryptoKey in IndexedDB
+        const storageAudit = await page.evaluate(async () => {
+            const cookie = document.cookie;
+            const localKeys = Object.keys(localStorage).filter((k) => k.includes('vault') || k.includes('pqc'));
+            const db = await new Promise((resolve, reject) => {
+                const req = indexedDB.open('pqc-vault-auth', 1);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+            const record = await new Promise((resolve, reject) => {
+                const tx = db.transaction('sessions', 'readonly');
+                const getReq = tx.objectStore('sessions').get('active');
+                getReq.onsuccess = () => resolve(getReq.result);
+                getReq.onerror = () => reject(getReq.error);
+            });
+            db.close();
+            return {
+                cookie,
+                localKeys,
+                hasCryptoKey: Boolean(record?.cryptoKey),
+                extractable: record?.cryptoKey?.extractable,
+                expiresAt: record?.expiresAt,
+            };
+        });
 
-        // Clicking Lock clears sessionStorage and restores lock screen
+        expect(storageAudit.cookie).toBe('');
+        expect(storageAudit.localKeys).toEqual([]);
+        expect(storageAudit.hasCryptoKey).toBe(true);
+        expect(storageAudit.extractable).toBe(false);
+        expect(storageAudit.expiresAt).toBeGreaterThan(Date.now());
+
+        // Opening a brand-new tab in the same browser context must auto-unlock without a passphrase
+        const page2 = await context.newPage();
+        await page2.goto('/genealogy/');
+        await expect(page2.locator('#mounted-flag')).toHaveText('js-executed');
+        await page2.close();
+
+        // Clicking Lock wipes IndexedDB and restores lock screen
         await page.click('#vault-lock-btn');
         await expect(page.locator('#unlock-form')).toBeVisible();
         await expect(page).toHaveTitle('Private Archive');

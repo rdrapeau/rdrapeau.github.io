@@ -1,21 +1,112 @@
 import {
   decryptVaultPayload,
-  decryptVaultWithSessionKey,
+  decryptVaultWithCryptoKey,
   parseVaultHeader,
 } from "./pqc-crypto.mjs";
 
-const SESSION_PREFIX = "pqc-vault-sk:";
+const IDB_NAME = "pqc-vault-auth";
+const IDB_STORE = "sessions";
+const IDB_KEY = "active";
+const REMEMBER_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 const form = document.getElementById("unlock-form");
 const passphraseInput = document.getElementById("passphrase-input");
 const toggleBtn = document.getElementById("toggle-visibility-btn");
-const rememberCheckbox = document.getElementById("remember-tab-checkbox");
+const rememberCheckbox = document.getElementById("remember-device-checkbox");
 const unlockBtn = document.getElementById("unlock-btn");
 const statusEl = document.getElementById("unlock-status");
 
 let cachedVaultBytes = null;
 let cachedDigest = null;
 let isBusy = false;
+
+function openAuthDb() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB unavailable"));
+      return;
+    }
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("IndexedDB open failed"));
+  });
+}
+
+async function loadRememberedKey(expectedDigest) {
+  let db;
+  try {
+    db = await openAuthDb();
+    const record = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const getReq = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      getReq.onsuccess = () => resolve(getReq.result || null);
+      getReq.onerror = () => reject(getReq.error);
+    });
+    if (
+      !record ||
+      !record.cryptoKey ||
+      record.vaultDigest !== expectedDigest ||
+      typeof record.expiresAt !== "number" ||
+      Date.now() > record.expiresAt
+    ) {
+      if (record) await clearRememberedKey();
+      return null;
+    }
+    return record.cryptoKey;
+  } catch (_) {
+    return null;
+  } finally {
+    if (db) db.close();
+  }
+}
+
+async function saveRememberedKey(cryptoKey, vaultDigest) {
+  let db;
+  try {
+    db = await openAuthDb();
+    const now = Date.now();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(
+        {
+          cryptoKey,
+          vaultDigest,
+          createdAt: now,
+          expiresAt: now + REMEMBER_TTL_MS,
+        },
+        IDB_KEY
+      );
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (_) {
+    // Private browsing or storage quota error should not block unlock.
+  } finally {
+    if (db) db.close();
+  }
+}
+
+async function clearRememberedKey() {
+  let db;
+  try {
+    db = await openAuthDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).delete(IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (_) {
+  } finally {
+    if (db) db.close();
+  }
+}
 
 function setStatus(message, isError = false) {
   if (!statusEl) return;
@@ -80,12 +171,10 @@ function mountArchive(payload, vaultDigest) {
     lockBtn.type = "button";
     lockBtn.id = "vault-lock-btn";
     lockBtn.className = "header-tool-btn";
-    lockBtn.setAttribute("aria-label", "Lock archive and clear tab session");
+    lockBtn.setAttribute("aria-label", "Lock archive and forget this browser");
     lockBtn.textContent = "Lock";
-    lockBtn.addEventListener("click", () => {
-      try {
-        sessionStorage.removeItem(SESSION_PREFIX + vaultDigest);
-      } catch (_) {}
+    lockBtn.addEventListener("click", async () => {
+      await clearRememberedKey();
       window.location.reload();
     });
     headerActions.appendChild(lockBtn);
@@ -141,21 +230,18 @@ if (form) {
 
     try {
       const { vaultBytes } = await loadVault();
-      const exportSessionKey = Boolean(rememberCheckbox?.checked);
-      const { payload, sessionKeyB64, vaultDigest } = await decryptVaultPayload(
+      const rememberDevice = Boolean(rememberCheckbox?.checked);
+      const { payload, payloadCryptoKey, vaultDigest } = await decryptVaultPayload(
         vaultBytes,
-        passphrase,
-        { exportSessionKey }
+        passphrase
       );
 
       if (passphraseInput) {
         passphraseInput.value = "";
       }
 
-      if (exportSessionKey && sessionKeyB64) {
-        try {
-          sessionStorage.setItem(SESSION_PREFIX + vaultDigest, sessionKeyB64);
-        } catch (_) {}
+      if (rememberDevice && payloadCryptoKey) {
+        await saveRememberedKey(payloadCryptoKey, vaultDigest);
       }
 
       mountArchive(payload, vaultDigest);
@@ -177,21 +263,16 @@ if (form) {
 (async function init() {
   try {
     const { vaultBytes, vaultDigest } = await loadVault();
-    let storedKey = null;
-    try {
-      storedKey = sessionStorage.getItem(SESSION_PREFIX + vaultDigest);
-    } catch (_) {}
+    const rememberedKey = await loadRememberedKey(vaultDigest);
 
-    if (storedKey) {
-      setBusy(true, "Restoring unlocked tab session…");
+    if (rememberedKey) {
+      setBusy(true, "Restoring remembered browser session…");
       try {
-        const { payload } = await decryptVaultWithSessionKey(vaultBytes, storedKey);
+        const { payload } = await decryptVaultWithCryptoKey(vaultBytes, rememberedKey);
         mountArchive(payload, vaultDigest);
         return;
       } catch (_) {
-        try {
-          sessionStorage.removeItem(SESSION_PREFIX + vaultDigest);
-        } catch (_) {}
+        await clearRememberedKey();
         setBusy(false);
         setStatus("", false);
       }
